@@ -39,3 +39,9 @@ EN: Static checks and UI container passed; no runtime coverage measurement.
 [Actual GitHub Actions run / Execução real de CI](https://github.com/JustJao1/traincore/actions/runs/46110693946).
 
 [Portfolio evidence / Evidências no portfólio](https://justjao1.vercel.app/#engineering).
+
+## Treino guiado
+
+Abra uma ficha e escolha o dia em **Treino**. Selecione **Iniciar treino** para acompanhar a sessão uma etapa por vez: aquecimento geral, preparação específica, séries principais, descanso e cardio (quando previsto). O modo guiado reutiliza as marcações semanais, cargas e histórico existentes. O cronômetro respeita a opção de descanso automático da ficha. A opção Ver ficha completa permite sair sem apagar as marcações. Os dados continuam locais; mudar de navegador, dispositivo ou semana pode alterar o progresso disponível.
+
+Verificação: `node tests/static.cjs`; o workflow Engineering quality também executa `tests/guided-browser.py` com dados sintéticos no contêiner local, em telas desktop e mobile. Não representa uma avaliação da execução física dos exercícios.
