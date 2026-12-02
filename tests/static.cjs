@@ -6,7 +6,7 @@ const next=vm.runInNewContext(nextSource+';nextGuidedStep');
 const day={ex:[{sets:2,warm:1},{sets:1,warm:0}],cardio:'10 min leves'};
 const checks=new Set(),has=(i,j)=>checks.has(i+':'+j);
 const expect=(kind,i,j)=>{const got=next(day,has);assert.equal(got.kind,kind);assert.equal(got.i,i);assert.equal(got.j,j)};
-expect('warm');checks.add('warm:0');expect('prep',0);checks.add('prep-0:0');expect('set',0,0);checks.add('0:0');expect('set',0,1);checks.add('0:1');expect('set',1,0);checks.add('1:0');expect('cardio');checks.add('cardio:0');expect('finish');
+expect('warm');checks.add('warm:0');expect('prep',0);checks.add('prep-0:0');expect('set',0,0);checks.add('0:0');expect('set',0,1);checks.add('0:1');expect('exercise',0);checks.add('exercise-0:0');expect('set',1,0);checks.add('1:0');expect('exercise',1);checks.add('exercise-1:0');expect('cardio');checks.add('cardio:0');expect('finish');
 checks.delete('0:0');expect('set',0,0);
 assert.equal(next({ex:[],cardio:'Sem cardio'},()=>true).kind,'finish');
 assert.equal(next({ex:[{sets:2,warm:0}],cardio:''},(i,j)=>i==='warm'||j===0).j,1);
